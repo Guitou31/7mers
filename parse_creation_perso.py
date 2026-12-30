@@ -65,7 +65,7 @@ NATIONS = [
     ("Ussura",                "Theah",               ["Détermination", "Esprit"],  "Russie",                           15),
     ("Khazaris",              "Theah",               ["Gaillardise", "Finesse"],   "Huns",                             40),  # partage description avec Khazari (Cathay)
     ("Tamatama",              "Theah",               ["Esprit", "Panache"],        "Tziganes",                         None),
-    ("Vestenmannavnjar",      "Theah",               ["Gaillardise", "Esprit"],    "Scandinavie + Hollande",           16),
+    ("Vestenmennavenjar",      "Theah",               ["Gaillardise", "Esprit"],    "Scandinavie + Hollande",           16),
     ("Vodacce",               "Theah",               ["Finesse", "Détermination"], "Italie",                           18),
     # Nations Pirates
     ("Aragosta",              "Nations Pirates",     ["Panache", "Finesse"],       "Bahamas",                          34),
@@ -102,7 +102,7 @@ NATIONS_CONTINUATION_PAGES = {
     "Eisen":            [],
     "Montaigne":        [12],            # page 13/14 = Sarmatie (cf. ci-dessous)
     "Sarmatie":         [14],            # quote en encart sur p.14
-    "Vestenmannavnjar": [17],
+    "Vestenmennavenjar": [17],
     "Khémet":           [25],
 }
 
@@ -264,7 +264,7 @@ LANGUES_PAR_NATION = {
     "Ussura":                  "Ussuran",
     "Khazaris":                "Khazarien",
     "Tamatama":                "Tamatama (Tzigane)",
-    "Vestenmannavnjar":        "Vesten",
+    "Vestenmennavenjar":        "Vesten",
     "Vodacce":                 "Vodacci",
     "Aragosta":                "Aragostan",
     "Jaragua":                 "Jaragua",

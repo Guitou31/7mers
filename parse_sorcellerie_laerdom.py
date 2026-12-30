@@ -264,7 +264,7 @@ def main():
     if bref:
         m = re.match(r"^(.+?[.!])\s", bref[0] + " ")
         accroche = m.group(1) if m else bref[0][:160]
-    d = {"id": "laerdom", "nom": "Lærdom", "nation": "Vestenmannavnjar & Vendel",
+    d = {"id": "laerdom", "nom": "Lærdom", "nation": "Vestenmennavenjar & Vendel",
          "accroche": accroche, "sections": sections, "runes": runes}
 
     # ---- Fusion dans sorcelleries.js ----

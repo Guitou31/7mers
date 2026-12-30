@@ -223,7 +223,7 @@ NATION_TO_CAT = {
     "Avalon": ["Avalon"],
     "Eisen": ["Eisen"],
     "Empire du Croissant": ["Empire du Croissant"],
-    "Vestenmannavnjar": ["Ligue de Vendel", "Vestenmannavnjar"],
+    "Vestenmennavenjar": ["Ligue de Vendel", "Vestenmannavnjar"],  # à droite : graphie du PDF
     "Vodacce": ["Vodacce"],
     "Ussura": ["Ussura"],
     "Montaigne": ["Montaigne"],

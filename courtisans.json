@@ -10,7 +10,7 @@
       "blocs": [
         {
           "type": "p",
-          "texte": "Une école de courtisan coûte 20 PP si elle est de la Nation du personnage, 30 PP sinon. L’élève reçoit les deux métiers de l’école, un rang dans chacune de ses cinq techniques oratoires (trois techniques propres, Exploiter les faiblesses pour la Nation de l’école, et Voir le style) ainsi que la capacité d’Apprenti. Il devient Compagnon lorsque quatre de ses techniques atteignent le rang 4, et Maître lorsque les cinq atteignent le rang 5. L’école lève les restrictions de création de ses métiers : l’élève les reçoit même s’il n’en remplit pas les conditions de nationalité, de sexe ou de naissance (Barde, Courtisane, Dilettante, Guérisseur, Gwai Liao, Skalde)."
+          "texte": "Une école de courtisan coûte 20 XP si elle est de la Nation du personnage, 30 XP sinon. L’élève reçoit les deux métiers de l’école, un rang dans chacune de ses cinq techniques oratoires (trois techniques propres, Exploiter les faiblesses pour la Nation de l’école, et Voir le style) ainsi que la capacité d’Apprenti. Il devient Compagnon lorsque quatre de ses techniques atteignent le rang 4, et Maître lorsque les cinq atteignent le rang 5. L’école lève les restrictions de création de ses métiers : l’élève les reçoit même s’il n’en remplit pas les conditions de nationalité, de sexe ou de naissance (Barde, Courtisane, Dilettante, Guérisseur, Gwai Liao, Skalde)."
         },
         {
           "type": "p",

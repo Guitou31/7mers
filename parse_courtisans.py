@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
 r"""Importe les écoles et techniques de courtisan depuis le Markdown de Guillaume.
 
-Usage :  python parse_courtisans.py ["chemin\du\fichier.md"]
+Usage :  python parse_courtisans.py ["chemin\du\fichier.md"] [--ecraser]
 Sortie : courtisans.json + courtisans.js (window.COURTISANS_DATA)
 
 Les textes sont repris tels quels : le script découpe, il ne reformule rien, et
 s'arrête à la moindre incohérence (école ou technique inconnue, compte inexact,
 tableau d'ensemble qui contredit une fiche…).
+
+Import initial uniquement : les corrections suivantes se font directement dans
+courtisans.json et courtisans.js. Relancer l'import les effacerait, d'où --ecraser.
 
 Les données sont volontairement séparées de ecoles.json : sept techniques de
 courtisan portent le nom d'une technique de combat sans avoir le même contenu.
@@ -17,7 +20,10 @@ import re
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-SOURCE = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(
+if os.path.exists(os.path.join(ICI, "courtisans.json")) and "--ecraser" not in sys.argv:
+    sys.exit("courtisans.json existe déjà et a pu être corrigé à la main : ajouter --ecraser pour le remplacer.")
+ARGS = [a for a in sys.argv[1:] if a != "--ecraser"]
+SOURCE = ARGS[0] if ARGS else os.path.normpath(os.path.join(
     ICI, "..", "..", "..", "Courtisans - consignes et contenu pour le site.md"))
 
 NB_ECOLES, NB_TECHNIQUES = 38, 40

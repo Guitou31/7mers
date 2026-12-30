@@ -1808,7 +1808,7 @@ window.METIERS_DATA = {
         "Métiers d’Orateurs",
         "Métiers du Réconfort"
       ],
-      "description": "Un missionnaire est un prêtre chargé de porter les préceptes des Prophètes dans les régions encore païennes. Cela ne s’applique donc plus qu’à quelques zones de Théah. Nombre de missionnaires se sont rendus dans l’Empire du Croissant de Lune avec l’autorisation de l’Église. Ces dernières années, un grand nombre de jeunes prêtres ont pris la mer pour relier les mystérieuses îles occidentales dans l’espoir d’offrir la gloire de Theus à de nouvelles peuplades. Quelques âmes courageuses se sont établies dans le grand Nord pour tenter de convertir les Vestens. Enfin, une ou deux fois par siècle, un missionnaire nouvellement ordonné se sent irrésistiblement attiré vers le Cathay. Aucun n’est jamais revenu d’un tel périple. Un missionnaire peut être de n’importe quelle confession mais la plupart sont vaticins ou protestataires. Des personnages armés de courage peuvent être les missionnaires de religions marginales, comme les druides avaloniens ou les adorateurs de Vieux Père, au Vestenmannavnjar. De tels personnages ont de toute évidence beaucoup de travail.",
+      "description": "Un missionnaire est un prêtre chargé de porter les préceptes des Prophètes dans les régions encore païennes. Cela ne s’applique donc plus qu’à quelques zones de Théah. Nombre de missionnaires se sont rendus dans l’Empire du Croissant de Lune avec l’autorisation de l’Église. Ces dernières années, un grand nombre de jeunes prêtres ont pris la mer pour relier les mystérieuses îles occidentales dans l’espoir d’offrir la gloire de Theus à de nouvelles peuplades. Quelques âmes courageuses se sont établies dans le grand Nord pour tenter de convertir les Vestens. Enfin, une ou deux fois par siècle, un missionnaire nouvellement ordonné se sent irrésistiblement attiré vers le Cathay. Aucun n’est jamais revenu d’un tel périple. Un missionnaire peut être de n’importe quelle confession mais la plupart sont vaticins ou protestataires. Des personnages armés de courage peuvent être les missionnaires de religions marginales, comme les druides avaloniens ou les adorateurs de Vieux Père, au Vestenmennavenjar. De tels personnages ont de toute évidence beaucoup de travail.",
       "competences_base": [
         "Connaissance des routes (nation à préciser)",
         "Éloquence",
@@ -2688,7 +2688,7 @@ window.METIERS_DATA = {
       "categories": [
         "Métiers des Arts"
       ],
-      "description": "Le skalde est à la fois un conteur et un historien. Les skaldes entretiennent les traditions du Vestenmannavnjar. Ils transmettent leur sagesse à leurs prochains en chantant et en narrant d’épiques poèmes. Ils formulent des énigmes, clefs de vénérables légendes. Mais ils créent aussi de nouvelles légendes en écrivant des chants et des poèmes traitant des exploits de leurs contemporains.",
+      "description": "Le skalde est à la fois un conteur et un historien. Les skaldes entretiennent les traditions du Vestenmennavenjar. Ils transmettent leur sagesse à leurs prochains en chantant et en narrant d’épiques poèmes. Ils formulent des énigmes, clefs de vénérables légendes. Mais ils créent aussi de nouvelles légendes en écrivant des chants et des poèmes traitant des exploits de leurs contemporains.",
       "competences_base": [
         "Chant",
         "Éloquence",

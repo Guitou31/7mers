@@ -215,7 +215,7 @@ window.CREATION_PERSO_DATA = {
       "page_pdf": null
     },
     {
-      "nom": "Vestenmannavnjar",
+      "nom": "Vestenmennavenjar",
       "continent": "Theah",
       "bonus_traits": [
         "Gaillardise",
@@ -626,7 +626,7 @@ window.CREATION_PERSO_DATA = {
     "Ussura": "Ussuran",
     "Khazaris": "Khazarien",
     "Tamatama": "Tamatama (Tzigane)",
-    "Vestenmannavnjar": "Vesten",
+    "Vestenmennavenjar": "Vesten",
     "Vodacce": "Vodacci",
     "Aragosta": "Aragostan",
     "Jaragua": "Jaragua",

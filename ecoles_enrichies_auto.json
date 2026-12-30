@@ -986,9 +986,9 @@
       "_source_pdf": "spadassin"
     },
     "Kjemper": {
-      "origine_texte": "Vestenmannavnjar.",
+      "origine_texte": "Vestenmennavenjar.",
       "description_longue": [
-        "Kjemper est l’un des styles de combat les plus antiques du Vestenmannavnjar, remontant à quelques générations après la bataille entre les Runes Vivantes et le Grand Wyrm. Il a traversé les âges non seulement en raison du sens de la tradition vesten, mais également parce que sa technique est si simple.",
+        "Kjemper est l’un des styles de combat les plus antiques du Vestenmennavenjar, remontant à quelques générations après la bataille entre les Runes Vivantes et le Grand Wyrm. Il a traversé les âges non seulement en raison du sens de la tradition vesten, mais également parce que sa technique est si simple.",
         "Ce modèle utilise une épée longue pour l’attaque et un bouclier rond pour la défense. Souvent, la cible des attaques d’un tel spadassin ne sera pas son ennemi, mais plutôt son arme ou son bouclier. Les spadassins Kjemper prennent plaisir à briser les armes de leur adversaire avant de continuer leurs assauts. Quand il doit faire face à un adversaire violent et agressif, l’épéiste Kjemper se réfugie derrière son bouclier. Lorsque son ennemi s’est épuisé, il contre-attaque avec son bouclier et poursuit avec une grande série de coups d’épée. Si son adversaire chute, il n’hésitera pas à le frapper à terre d’un coup cruel.",
         "La faiblesse du style Kjemper repose sur le fait que le spadassin se concentre sur l’élimination des menaces ennemies (armes, boucliers, etc.) plutôt que de devenir lui-même une menace pour son ennemi."
       ],
@@ -1205,13 +1205,13 @@
       "_source_pdf": "spadassin"
     },
     "Leegstra": {
-      "origine_texte": "Vestenmannavnjar et Ligue de Vendel.",
+      "origine_texte": "Vestenmennavenjar et Ligue de Vendel.",
       "description_longue": [
         "Cette technique n’est pas tant un style de combat qu’une manifestation de volonté ou une certaine forme de philosophie. Cette technique, qui s’adresse plus particulièrement aux héros équipés d’une arme lourde, comme une épée large ou une hache, fait peu de cas de la sécurité de celui qui la pratique.",
         "On compare souvent le guerrier qui utilise cette technique à un glacier : se déplaçant lentement, ignorant les coups qu’il reçoit et, en définitive, impossible à arrêter. L’élève apprend à encaisser des coups qui tueraient un homme plus faible et à concentrer toute sa puissance dans un coup unique mais mortel. De nombreux récits évoquent ces guerriers, capables de décapiter un adversaire d’un simple mouvement de poignet.",
         "Le défaut principal de cette technique, ainsi que pourra vous l’apprendre n’importe quel élève la connaissant un peu, c’est sa lenteur. La plupart des spadassins combattent ces guerriers comme n’importe quel autre adversaire, commençant par éprouver leurs défenses par quelques petits coups d’estoc. Ils découvrent avec surprise, mais généralement trop tard, que les maîtres Leegstra n’évitent pas ces premiers coups pour porter un seul coup dévastateur. La solution consiste donc à être rapide et efficace. Un adversaire avisé visera au cœur ou à la tête, avant de se mettre à distance sur-le- champ."
       ],
-      "academies": "On trouve ainsi des écoles enseignant le style Leegstra dans toutes les villes et bourgs de Vendel, ainsi que dans tous les villages un tant soit peu important du Vestenmannavnjar.",
+      "academies": "On trouve ainsi des écoles enseignant le style Leegstra dans toutes les villes et bourgs de Vendel, ainsi que dans tous les villages un tant soit peu important du Vestenmennavenjar.",
       "homologation": "1644",
       "doyen": "Hrodgeir (1644)",
       "insigne": "Une épée bâtarde pointant vers le bas.",
@@ -2029,7 +2029,7 @@
       "_source_pdf": "spadassin"
     },
     "Urostifter": {
-      "origine_texte": "Vestenmannavnjar.",
+      "origine_texte": "Vestenmennavenjar.",
       "description_longue": [
         "Urostifter est un antique style de combat vesten qui utilise une paire d’épées longues. Il n’est pas aussi orienté sur la défense que le style Kjemper, préférant décontenancer son adversaire ; le spadassin heurte la lame de son adversaire et utilise d’éblouissantes feintes afin de se créer des ouvertures pour ses assauts. Cela s’accompagne d’un flot continu de railleries.",
         "Il manque à ce style le flair d’un spadassin de Valroux, qui dénigrera les compétences martiales et le sens de la mode de son adversaire, mais il le compense par des saillies au vitriol. Les spadassins d’Urostifter ont tendance à énoncer des plaisanteries horribles sur l’épouse, la mère, la sœur, la petite taille, le surpoids ou l’intelligence de leur adversaire.",
@@ -2561,7 +2561,7 @@
       "_source_pdf": "combat_reclassee"
     },
     "Halfdansson": {
-      "origine_texte": "Vestenmannavnjar.",
+      "origine_texte": "Vestenmennavenjar.",
       "academies": "Cette école de combat s’apprend sur le pont des baleiniers vestens.",
       "description_longue": [
         "Les Vestens se servent de harpons pour chasser en mer. Ils se révèlent particulièrement utiles face aux serpents marins et sirènes, mais également lors d’abordages. Les élèves de l’école de combat de Halfdansson exploitent le harpon de bien violente manière. Ils plongent leur arme dans le corps de leur adversaire puis se saisissent d’un second harpon. Inutile de dire qu’il est très difficile de combattre lorsque l’on vient d’être empalé par un long objet barbelé. Les élèves de Halfdansson cherchent donc à harponner leur adversaire pour ensuite le terrasser à loisir.",
@@ -2976,7 +2976,7 @@
       "_source_pdf": "combat_reclassee"
     },
     "Siggursdottir": {
-      "origine_texte": "Vestenmannavnjar.",
+      "origine_texte": "Vestenmennavenjar.",
       "academies": "L’école Siggursdottir fut courtisée par Linnae Knute comme les autres écoles vestens afin d’intégrer la guilde des spadassins, mais les principaux maîtres de ce style refusèrent. Aussi, aujourd’hui encore, son enseignement est plutôt confidentiel et limité aux îles vestens.",
       "description_longue": [
         "L’école de Siggursdottir exploite deux francisques maniées à la vitesse de l’éclair. Ses élèves apprennent tout d’abord à lancer une francisque et à en produire rapidement une seconde. Lorsque le combat a lieu au corps à corps, l’élève lance une série d’attaques meurtrières en hurlant des cris de guerre.",

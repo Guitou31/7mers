@@ -46,6 +46,20 @@
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
   }
 
+  // Nations renommées depuis la mise en ligne : la Nation est enregistrée par
+  // son nom, une création en cours la perdrait. Conversion faite au chargement
+  // du module, donc avant toute lecture de l'état par les pages.
+  const NATIONS_RENOMMEES = { "Vestenmannavnjar": "Vestenmennavenjar" };
+  (function convertirNation() {
+    try {
+      const obj = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      const nouveau = obj && NATIONS_RENOMMEES[obj.nation];
+      if (!nouveau) return;
+      obj.nation = nouveau;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    } catch (e) { /* pas de sauvegarde lisible : rien à convertir */ }
+  })();
+
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -112,10 +126,10 @@
    *                                déterminer auto si hors-Nation)
    */
   // Mapping Nation officielle (étape 1) → noms équivalents utilisés dans
-  // les écoles. Vestenmannavnjar abrégé en 'Vesten', petits États groupés
+  // les écoles. Vestenmennavenjar abrégé en 'Vesten', petits États groupés
   // par étiquette de continent dans les données d'écoles.
   const NATION_ALIASES_ECOLES = {
-    "Vestenmannavnjar":     ["Vesten"],
+    "Vestenmennavenjar":     ["Vesten"],
     "Aragosta":             ["Nations Pirates"],
     "Jaragua":              ["Nations Pirates"],
     "La Bucca":             ["Nations Pirates"],

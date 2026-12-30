@@ -214,7 +214,7 @@
       "page_pdf": null
     },
     {
-      "nom": "Vestenmannavnjar",
+      "nom": "Vestenmennavenjar",
       "continent": "Theah",
       "bonus_traits": [
         "Gaillardise",
@@ -479,12 +479,12 @@
       {
         "plage": "26-35 ans",
         "label": "Adulte",
-        "bonus": "Un Métier au choix : ses compétences avancées sont au rang 1."
+        "bonus": "Un Métier au choix : +1 rang gratuit sur ses compétences de base ET avancées."
       },
       {
         "plage": "36-50 ans",
         "label": "Expérimenté",
-        "bonus": "Une École de la Nation d'origine ET un Métier ou Entraînement — mais pioche un 2ᵉ Travers (Main du Destin)."
+        "bonus": "Une École de votre Nation d'origine (au choix). Comme une école classique : coût normal et ses spécialisations donnent +1 rang gratuit aux compétences de base."
       }
     ],
     "rappel_max_creation": "Une compétence ne peut dépasser 3 rangs à la création, même si elle apparaît dans plusieurs spécialisations.",
@@ -592,9 +592,10 @@
       {
         "id": "avantages",
         "nom": "Avantages",
-        "resume": "Particularités qui font sortir le Héros du lot. Certains ne sont accessibles qu'à la création (Noble, Grand, etc.).",
+        "resume": "Particularités qui font sortir le Héros du lot. Certains ne sont accessibles qu'à la création (Noble, Grand, etc.), d'autres sont réservés ou réduits selon la Nation.",
         "cout": "Variable selon l'Avantage.",
-        "a_venir": true
+        "page": "avantages.html",
+        "page_label": "Parcourir les Avantages"
       },
       {
         "id": "langues",
@@ -624,7 +625,7 @@
     "Ussura": "Ussuran",
     "Khazaris": "Khazarien",
     "Tamatama": "Tamatama (Tzigane)",
-    "Vestenmannavnjar": "Vesten",
+    "Vestenmennavenjar": "Vesten",
     "Vodacce": "Vodacci",
     "Aragosta": "Aragostan",
     "Jaragua": "Jaragua",

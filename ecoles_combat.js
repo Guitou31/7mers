@@ -4625,11 +4625,11 @@ window.ECOLES_COMBAT_DATA = {
         "maitre": ""
       },
       "details": {
-        "origine_texte": "Vestenmannavnjar.",
+        "origine_texte": "Vestenmennavenjar.",
         "academies": "Aucune autre nation n’envisagerait de s’automutiler avant un combat ! Rien que pour cette raison, vous aurez compris que l’école Skollvfesson n’est enseignée que dans les îles vestens.",
         "description_longue": [
           "Cette technique de combat a été développée il y a des centaines d’années par les pillards vestens qui ravageaient les côtes des mondes civilisés de Théah comme l’Avalon, l’Ussura, la Montaigne, l’Eisen ou même la Castille, la Vodacce ou l’Empire du Croissant.",
-          "Dans cette école originaire des fjords du Vestenmannavnjar, les élèves apprennent à fortifier leur corps et s’éveillent au sang afin de porter un violent coup de hache sous l’aiguillon de la souffrance : l’adversaire a l’horrible impression de recevoir la blessure qu’il vient d’infliger à son ennemi ! La tradition Skollvfesson fonde sa terrible réputation sur cette logique du talion : toute blessure infligée appelle une contre-blessure.",
+          "Dans cette école originaire des fjords du Vestenmennavenjar, les élèves apprennent à fortifier leur corps et s’éveillent au sang afin de porter un violent coup de hache sous l’aiguillon de la souffrance : l’adversaire a l’horrible impression de recevoir la blessure qu’il vient d’infliger à son ennemi ! La tradition Skollvfesson fonde sa terrible réputation sur cette logique du talion : toute blessure infligée appelle une contre-blessure.",
           "Le spadassin ne porte qu’une paire de braies et sa hache à double tranchant. Avant tout combat, le guerrier s’auto-scarifie avec sa hache, s’infligeant volontairement de multiples blessures, il frappe également violemment sa hache sur ses coudes en criant des mots inintelligibles afin de mieux pouvoir entrer en transe.",
           "Quand il entre dans cette transe, le Vesten ressent moins les dommages et n’a peur de rien.",
           "La faiblesse de ce style réside dans sa violence. Il ne fait pas dans la finesse, un adversaire observateur trouvera donc de nombreuses ouvertures dans sa défense qu’il pourra exploiter à son avantage."

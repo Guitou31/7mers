@@ -150,8 +150,8 @@ def normaliser_nation(nat: str) -> str:
         "Eiseinor":          "Eisen",
         "Ussuran":           "Ussura",
         "Sarmatien":         "Sarmatie",
-        "Vesten":            "Vestenmannavnjar",
-        "Vendel":            "Vestenmannavnjar",
+        "Vesten":            "Vestenmennavenjar",
+        "Vendel":            "Vestenmennavenjar",
         "Croissantin":       "Empire du Croissant",
         "Cathayan":          "Cathay",
         "Sertepes":          "Sertepes",        # nom interne (cf. Dur à cuir)

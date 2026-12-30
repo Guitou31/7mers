@@ -1208,7 +1208,7 @@
       ]));
       if (!nation) return;
 
-      // Filtre par Nation (en tenant compte des alias : 'Vestenmannavnjar'
+      // Filtre par Nation (en tenant compte des alias : 'Vestenmennavenjar'
       // ↔ 'Vesten', 'Aragosta' ↔ 'Nations Pirates', etc.) puis groupe par type
       const ecData = (window.ECOLES_DATA && window.ECOLES_DATA.ecoles) || [];
       const ecCombat = (window.ECOLES_COMBAT_DATA && window.ECOLES_COMBAT_DATA.ecoles) || [];
@@ -1473,7 +1473,7 @@
   }
 
   // Filtrage 'École de cette Nation' avec gestion des alias de noms
-  // (Vestenmannavnjar↔Vesten, Aragosta↔Nations Pirates, etc.).
+  // (Vestenmennavenjar↔Vesten, Aragosta↔Nations Pirates, etc.).
   // Délégation à CreationState.ecoleAppartientNation.
   function ecoleEstDeNation(ec, nationOff) {
     if (!ec || !Array.isArray(ec.nations)) return false;

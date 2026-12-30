@@ -4,7 +4,7 @@ window.SORCELLERIES_DATA = {
     {
       "id": "laerdom",
       "nom": "Lærdom",
-      "nation": "Vestenmannavnjar & Vendel",
+      "nation": "Vestenmennavenjar & Vendel",
       "accroche": "Lærdom repose sur l'étude de vingt-cinq mots, les lærds, que les Vestens tiennent pour les « noms véritables » des concepts fondamentaux du monde.",
       "sections": [
         {

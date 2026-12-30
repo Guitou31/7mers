@@ -81,7 +81,8 @@ NATION_REMAP = {
     "Highlands": "Marches des Highlands",
     "Marche des Highlands": "Marches des Highlands",  # singulier → pluriel
     # Vesten
-    "Vestenmannavnjar": "Vesten",
+    "Vestenmennavenjar": "Vesten",
+    "Vestenmannavnjar": "Vesten",  # ancienne graphie, encore dans le CSV source
     "Ligue de Vendel": "Vesten",
     # Régions sans nation propre
     "Confrérie de la Côte": "Nations Pirates",

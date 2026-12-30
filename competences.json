@@ -1414,7 +1414,7 @@
     },
     {
       "nom": "Connaissance des runes",
-      "description": "Vous saisissez parfaitement bien la nature de la mythologie Vestenmannavnjar et connaissez les contes qui se cachent derrière les runes. Lorsqu’il vous faut connaître la légende mythologique d’une rune en particulier, vous pouvez utiliser cette compétence.",
+      "description": "Vous saisissez parfaitement bien la nature de la mythologie Vestenmennavenjar et connaissez les contes qui se cachent derrière les runes. Lorsqu’il vous faut connaître la légende mythologique d’une rune en particulier, vous pouvez utiliser cette compétence.",
       "donnent_acces_base": [],
       "donnent_acces_avancee": [
         "Antiquaire",
