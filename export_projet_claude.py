@@ -367,6 +367,65 @@ for s in sorted(so, key=lambda x: x["nom"].lower()):
         out += [p, ""]
 fichiers.append(ecrire("10-sorcelleries.md", out))
 
+# ---------------------------------------------------------------- Courtisans
+def regles_md(regles):
+    out = ["## Règles", ""]
+    for r in regles:
+        out += [f"### {r['titre']}", ""]
+        for b in r["blocs"]:
+            if b["type"] == "table":
+                for i, ligne in enumerate(b["lignes"]):
+                    out.append("| " + " | ".join(ligne) + " |")
+                    if i == 0:
+                        out.append("|" + "---|" * len(ligne))
+            elif b["type"] == "liste":
+                out += [f"- {x}" for x in b["items"]]
+            else:
+                out.append(b["texte"])
+            out.append("")
+    return out
+
+cour = charger("courtisans.json")
+out = entete("Écoles de Courtisan", f"{len(cour['ecoles'])} écoles, règles comprises")
+out += regles_md(cour["regles_ecoles"]) + [cour["vue_ensemble"]["note"], ""]
+partie = region = None
+for e in cour["ecoles"]:
+    if e["partie"] != partie:
+        partie = e["partie"]
+        out += [f"## {partie}", ""]
+    if e["region"] != region:
+        region = e["region"]
+        out += [f"### {region}", ""]
+    influence = ", ".join(e["competences_influence"])
+    if e["competences_au_choix"]:
+        influence += " ; au choix : " + ", ".join(e["competences_au_choix"])
+    techs = [t["nom"] + (f" ({t['variante']})" if t.get("variante") else "") for t in e["techniques"]]
+    out += [f"#### {e['nom']}", "",
+            f"- **Nation :** {e['nation']}",
+            f"- **Métiers :** {', '.join(e['metiers'])}",
+            f"- **Compétences d’Influence :** {influence}",
+            f"- **Techniques oratoires :** {', '.join(techs)}", "",
+            f"*{e['citation']}*", ""]
+    for p in e["description"]:
+        out += [p, ""]
+    for grade, label in (("apprenti", "Apprenti"), ("compagnon", "Compagnon"), ("maitre", "Maître")):
+        out += [f"**{label}.** {e['niveaux'][grade]}", ""]
+    for p in e["notes"]:
+        out += [p, ""]
+fichiers.append(ecrire("11-ecoles-courtisan.md", out))
+
+out = entete("Techniques de Courtisan", f"{len(cour['techniques'])} techniques oratoires, règles comprises")
+out += regles_md(cour["regles_techniques"]) + ["## Liste des techniques", ""]
+for t in cour["techniques"]:
+    ecoles_t = t.get("ecoles_texte") or ", ".join(
+        r["nom"] + (f" ({r['precision']})" if r.get("precision") else "") for r in t["ecoles"])
+    out += [f"### {t['nom']}", "", f"- **Type :** {t['type']}", f"- **Écoles :** {ecoles_t}", ""]
+    if t.get("citation"):
+        out += [f"*{t['citation']}*", ""]
+    for p in t["description"]:
+        out += [p, ""]
+fichiers.append(ecrire("12-techniques-courtisan.md", out))
+
 # ---------------------------------------------------------------- LISEZ-MOI
 out = [
     "# Données de référence — 7ème Mer V1 (campagne de Guillaume)",
@@ -389,6 +448,8 @@ out = [
     "| 08-techniques-combat.md | Les 79 techniques de combat, avec les écoles qui les enseignent |",
     "| 09-avantages.md | Les 175 avantages par catégorie, avec coût en PP |",
     "| 10-sorcelleries.md | Lærdom (25 runes) et Pyeryem (formes animales, glossaire) |",
+    "| 11-ecoles-courtisan.md | Les 38 écoles de courtisan et leurs règles : métiers, compétences d'Influence, grades, techniques |",
+    "| 12-techniques-courtisan.md | Les 40 techniques oratoires et les règles d'Intrigue qui les encadrent (distinctes des techniques de combat du même nom) |",
     "",
     "## Mise à jour",
     "",

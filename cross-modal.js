@@ -6,15 +6,17 @@
  *
  * API publique (window.*) :
  *   openItem(type, identifier, opts)  - ouvre la modal pour un élément
- *     type = 'competence' | 'metier' | 'entrainement' | 'ecole'
+ *     type = 'competence' | 'metier' | 'entrainement' | 'ecole' | 'ecole_combat'
+ *          | 'technique' | 'ecole_courtisan' | 'technique_courtisan'
  *     identifier = nom (string) ou objet item complet
  *     opts = { resetStack: bool }  - true = vide la pile (clic depuis grille)
  *   closeModal()
  *   goBackModal()
  *   buildCrossLink(type, nom)  - crée un <a> qui ouvre la modal au clic
  *
- * Pré-requis : les data files (ecoles.js, metiers.js, entrainements.js, competences.js)
- *              doivent être chargés AVANT cross-modal.js.
+ * Pré-requis : les data files dont la page a besoin (ecoles.js, metiers.js,
+ *              entrainements.js, competences.js, courtisans.js) doivent être
+ *              chargés AVANT cross-modal.js.
  */
 (function () {
   "use strict";
@@ -186,6 +188,17 @@
     }
     return null;
   }
+  // Courtisans : base à part (courtisans.js). Sept techniques oratoires portent
+  // le nom d'une technique de combat (Feinte, Désarmer…) sans être les mêmes :
+  // elles ont leur propre type, et ne se cherchent jamais dans ECOLES_DATA.
+  function findEcoleCourtisan(nom) {
+    const data = window.COURTISANS_DATA;
+    return data ? parNom(data.ecoles, nom) : null;
+  }
+  function findTechniqueCourtisan(nom) {
+    const data = window.COURTISANS_DATA;
+    return data ? parNom(data.techniques, nom) : null;
+  }
   function findByTypeAndNom(type, nom) {
     if (type === "competence") return findCompetence(nom);
     if (type === "metier") return findMetier(nom);
@@ -193,6 +206,8 @@
     if (type === "ecole") return findEcole(nom);
     if (type === "ecole_combat") return findEcoleCombat(nom);
     if (type === "technique") return findTechnique(nom);
+    if (type === "ecole_courtisan") return findEcoleCourtisan(nom);
+    if (type === "technique_courtisan") return findTechniqueCourtisan(nom);
     return null;
   }
 
@@ -394,16 +409,30 @@
     else if (top.type === "ecole") renderEcole(item, container);
     else if (top.type === "ecole_combat") renderEcole(item, container);  // même renderer
     else if (top.type === "technique") renderTechnique(item, container);
+    else if (top.type === "ecole_courtisan") renderEcoleCourtisan(item, container);
+    else if (top.type === "technique_courtisan") renderTechniqueCourtisan(item, container);
     history.replaceState(null, "", "#" + top.type + "/" + slugOf(item));
     updateBackButtonVisibility();
   }
 
   // ===== Cross-link builder =====
+  // Page qui présente chaque type de fiche : sert d'adresse au lien (ouverture
+  // dans un nouvel onglet, copie du lien), le clic normal ouvrant la modal.
+  const PAGES_PAR_TYPE = {
+    competence: "competences.html",
+    metier: "metiers.html",
+    entrainement: "entrainements.html",
+    ecole: "ecoles-spadassin.html",
+    ecole_combat: "ecoles-combat.html",
+    technique: "techniques.html",
+    ecole_courtisan: "ecoles-courtisan.html",
+    technique_courtisan: "techniques-courtisan.html",
+  };
   // Crée un <a> qui, au clic, appelle openItem au lieu de naviguer.
   function buildCrossLink(type, nom, displayLabel) {
     return el("a", {
       class: "specialisation-link",
-      href: type + ".html#" + slugify(nom),
+      href: PAGES_PAR_TYPE[type] + "#" + type + "/" + slugify(nom),
       title: "Ouvrir " + nom,
       onclick: (ev) => {
         ev.preventDefault();
@@ -1222,6 +1251,122 @@
     if (techSection) container.appendChild(techSection);
   }
 
+  // ===== Courtisans =====
+  // Renvois écrits dans les textes (« voir les règles en début de page »,
+  // « voir « Louange et blâme » ») : les mots ne changent pas, ils deviennent un
+  // lien vers la règle, utile quand la fiche est ouverte depuis l'autre page.
+  const RENVOIS_REGLES = [
+    { texte: "voir les règles en début de page", page: "techniques-courtisan.html",
+      regle: "regle-voir-le-style-difficultes" },
+    { texte: "Louange et blâme", page: "ecoles-courtisan.html", regle: "regle-louange-et-blame" },
+  ];
+  function avecRenvois(texte) {
+    for (const r of RENVOIS_REGLES) {
+      const i = texte.indexOf(r.texte);
+      if (i < 0) continue;
+      return [
+        texte.slice(0, i),
+        el("a", {
+          class: "specialisation-link", href: r.page + "#" + r.regle,
+          onclick: (ev) => {
+            const cible = document.getElementById(r.regle);
+            if (!cible) return; // règle sur l'autre page : navigation normale
+            ev.preventDefault();
+            closeModal();
+            const pli = cible.closest("details");
+            if (pli) pli.open = true;
+            cible.scrollIntoView();
+          },
+        }, r.texte),
+        texte.slice(i + r.texte.length),
+      ];
+    }
+    return texte;
+  }
+
+  // Suite de nœuds séparés par des virgules.
+  function enLigne(noeuds) {
+    const out = [];
+    noeuds.forEach((n, i) => { if (i > 0) out.push(", "); out.push(n); });
+    return out;
+  }
+
+  function renderEcoleCourtisan(e, container) {
+    container.appendChild(el("div", { class: "detail-header" }, [
+      el("h2", { id: "cross-modal-title" }, e.nom),
+      el("div", { class: "badges" }, [el("span", { class: "badge nation" }, e.nation)]),
+    ]));
+
+    const lienTechnique = (t) => buildCrossLink("technique_courtisan", t.nom);
+    const variante = (t) => t.variante
+      ? el("span", { class: "technique-variante" }, " (" + t.variante + ")") : null;
+    const influence = enLigne(e.competences_influence.map(buildCompetenceLink));
+    if (e.competences_au_choix.length) {
+      influence.push(" ; au choix : ", ...enLigne(e.competences_au_choix.map(buildCompetenceLink)));
+    }
+    container.appendChild(el("div", { class: "detail-section" }, [
+      el("dl", { class: "detail-meta detail-meta-courtisan" }, [
+        el("dt", null, "Métiers :"),
+        el("dd", null, enLigne(e.metiers.map(m => buildCrossLink("metier", m)))),
+        el("dt", null, "Compétences d’Influence :"),
+        el("dd", null, influence),
+        el("dt", null, "Techniques oratoires :"),
+        el("dd", null, enLigne(e.techniques.map(t => el("span", null, [lienTechnique(t), variante(t)])))),
+      ]),
+    ]));
+
+    container.appendChild(el("p", { class: "description-text" }, e.citation));
+    container.appendChild(el("div", { class: "detail-section" }, [
+      el("h3", null, "Description"),
+      ...e.description.map(p => el("p", { class: "description-paragraph" }, p)),
+    ]));
+
+    container.appendChild(el("div", { class: "detail-section" }, [
+      el("h3", null, "Niveaux de maîtrise"),
+      ...["apprenti", "compagnon", "maitre"].map(k => el("div", { class: "niveau-bloc" }, [
+        el("h4", { class: "niveau-titre" }, NIVEAU_LABELS[k]),
+        el("p", { class: "niveau-texte" }, avecRenvois(e.niveaux[k])),
+      ])),
+      ...e.notes.map(n => el("p", { class: "ecole-note" }, n)),
+    ]));
+
+    // Détail des techniques, dans l'ordre de la fiche (« Voir le style » en dernier).
+    container.appendChild(el("div", { class: "detail-section" }, [
+      el("h3", null, "Techniques oratoires"),
+      ...e.techniques.map(t => {
+        const def = findTechniqueCourtisan(t.nom);
+        return el("div", { class: "technique-item" }, [
+          el("div", { class: "technique-nom" }, [lienTechnique(t), variante(t)]),
+          el("div", { class: "technique-desc" },
+            (def ? def.description : []).map(p => el("p", null, avecRenvois(p)))),
+        ]);
+      }),
+    ]));
+  }
+
+  function renderTechniqueCourtisan(t, container) {
+    container.appendChild(el("div", { class: "detail-header" }, [
+      el("h2", { id: "cross-modal-title" }, t.nom),
+      el("div", { class: "badges" }, [el("span", { class: "badge nation" }, t.type)]),
+    ]));
+    if (t.citation) container.appendChild(el("p", { class: "description-text" }, t.citation));
+    container.appendChild(el("div", { class: "detail-section" }, [
+      el("h3", null, "Description"),
+      ...t.description.map(p => el("p", { class: "description-paragraph" }, avecRenvois(p))),
+    ]));
+    const ecoles = t.ecoles_texte
+      ? [t.ecoles_texte]
+      : enLigne(t.ecoles.map(r => el("span", null, [
+          buildCrossLink("ecole_courtisan", r.nom),
+          r.precision ? " (" + r.precision + ")" : null,
+        ])));
+    container.appendChild(el("div", { class: "detail-section" }, [
+      el("h3", null, "Écoles enseignant cette technique" +
+        (t.ecoles_texte ? "" : " (" + t.ecoles.length + ")")),
+      el("p", { class: "specialisations-line" }, ecoles),
+    ]));
+  }
+
   // ===== URL profondes : #type/slug ouvre direct =====
   function openFromHash() {
     const hash = (location.hash || "").replace(/^#/, "");
@@ -1243,6 +1388,10 @@
         item = window.ECOLES_COMBAT_DATA.ecoles.find(e => slugOf(e) === slug);
       } else if (type === "technique" && window.ECOLES_DATA && window.ECOLES_DATA.techniques) {
         item = Object.values(window.ECOLES_DATA.techniques).find(t => slugify(t.nom) === slug);
+      } else if (type === "ecole_courtisan" && window.COURTISANS_DATA) {
+        item = window.COURTISANS_DATA.ecoles.find(e => slugify(e.nom) === slug);
+      } else if (type === "technique_courtisan" && window.COURTISANS_DATA) {
+        item = window.COURTISANS_DATA.techniques.find(t => slugify(t.nom) === slug);
       }
       if (item) openItem(type, item, { resetStack: true });
     } else {

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écoles de Courtisan — Bréviaire 7ème Mer V2.1</title>
+  <link rel="icon" type="image/png" href="Favicon.png">
+  <link rel="apple-touch-icon" href="Favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ecoles-courtisan">
+  <div id="page-layout"></div>
+
+  <div class="page-section-title">
+    <h2>Écoles de Courtisan</h2>
+  </div>
+
+  <!-- Règles de la page : contenu dans courtisans.js, mis en forme par courtisans-app.js -->
+  <section class="regles" id="regles" aria-label="Règles"></section>
+
+  <div class="layout">
+    <button class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters">
+      <span class="filters-toggle-label">Filtres</span>
+      <span class="filters-toggle-count" id="filters-active-count" hidden></span>
+    </button>
+
+    <aside class="filters" id="filters" aria-label="Filtres">
+      <div class="filter-group">
+        <label for="search">Recherche</label>
+        <input type="search" id="search" placeholder="Nom, métier, technique…" autocomplete="off">
+      </div>
+
+      <div class="filter-group">
+        <h3>Régions</h3>
+        <div class="checkbox-list" id="filter-regions"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Métiers</h3>
+        <div class="checkbox-list" id="filter-metiers"></div>
+      </div>
+
+      <button class="btn-reset" id="reset-filters" type="button">Réinitialiser les filtres</button>
+    </aside>
+
+    <main class="results">
+      <div class="results-bar">
+        <span class="results-count" id="results-count"></span>
+      </div>
+      <ul class="ecoles-grid" id="courtisans-grid"></ul>
+      <p class="empty-state" id="empty-state" hidden>
+        Aucune école ne correspond à ces critères.
+      </p>
+    </main>
+  </div>
+
+  <script src="layout.js"></script>
+  <script src="courtisans.js"></script>
+  <script src="entrainements.js"></script>
+  <script src="metiers.js"></script>
+  <script src="competences.js"></script>
+  <script src="creation-state.js"></script>
+  <script src="cross-modal.js"></script>
+  <script src="courtisans-app.js"></script>
+  <script src="pp-bar-global.js"></script>
+</body>
+</html>
